@@ -62,5 +62,11 @@ form.addEventListener("submit", (event) => {
   form.reset();
   input.focus();
 });
+const clearButton = document.querySelector("#clear-completed");
 
+clearButton.addEventListener("click", () => {
+  tasks = tasks.filter((task) => !task.done);
+  saveTasks();
+  renderTasks();
+});
 renderTasks();
